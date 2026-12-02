@@ -303,7 +303,7 @@ const MainDashboard: React.FC = () => {
         </div>
       </div>
       <div className="flex flex-col md:flex-row gap-4">
-        <div className="md:basis-2/3">
+        <div className="max-h-96 overflow-y-auto md:basis-2/3">
           {/* Expenses list or chart can go here */}
           <TransactionList
             expenses={monthlyExpenses}

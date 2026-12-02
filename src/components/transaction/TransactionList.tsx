@@ -19,6 +19,7 @@ export const TransactionList: React.FC<TransactionListProps> = ({
 }) => {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string>("ALL");
+  const [selectedDate, setSelectedDate] = useState<string>("");
   const { formatAmount } = useCurrency();
   // Map category IDs for quick lookup
   const categoryMap = new Map<string, Category>(
@@ -32,7 +33,8 @@ export const TransactionList: React.FC<TransactionListProps> = ({
       .includes(searchTerm.toLowerCase());
     const matchesCategory =
       selectedCategory === "ALL" || exp.categoryId === selectedCategory;
-    return matchesSearch && matchesCategory;
+    const matchesDate = selectedDate === "" || exp.date === selectedDate;
+    return matchesSearch && matchesCategory && matchesDate;
   });
 
   return (
@@ -70,6 +72,16 @@ export const TransactionList: React.FC<TransactionListProps> = ({
             </select>
             <Filter className="w-3.5 h-3.5 absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
           </div>
+
+          {/* Date Filter */}
+          <input
+            type="date"
+            value={selectedDate}
+            onChange={(e) => setSelectedDate(e.target.value)}
+            title={selectedDate ? "Filter by expense date" : "All dates"}
+            aria-label="Filter expenses by date"
+            className="py-1.5 px-2 bg-slate-900 border border-slate-700 rounded-lg text-xs text-slate-400 focus:outline-none focus:ring-1 focus:ring-indigo-500 cursor-pointer"
+          />
         </div>
       </div>
 

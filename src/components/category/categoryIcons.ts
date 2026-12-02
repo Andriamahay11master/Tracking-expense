@@ -8,6 +8,9 @@ import {
   Smartphone,
   Globe,
   Groceries,
+  Toolbox,
+  ParkingCircle,
+  Bubbles,
 } from "lucide-react";
 
 export const CATEGORY_ICONS = {
@@ -21,4 +24,7 @@ export const CATEGORY_ICONS = {
   Credit: Smartphone,
   Data: Globe,
   Groceries,
+  Tools: Toolbox,
+  Parking: ParkingCircle,
+  Carwash: Bubbles,
 } as const;

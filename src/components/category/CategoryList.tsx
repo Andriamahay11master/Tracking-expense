@@ -61,7 +61,7 @@ export const CategoryList: React.FC<CategoryListProps> = ({
                 key={cat.id}
                 className="p-3 bg-slate-950/60 border border-slate-800/80 rounded-xl"
               >
-                <div className="flex flex-col md:flex-row md:items-center justify-between mb-2">
+                <div className="flex flex-row items-center justify-between mb-1">
                   <div className="flex items-center gap-1.5 md:gap-2.5 mb-1">
                     <div className="flex flex-row">
                       <Icon className="w-5 h-5 text-white mr-2" />
@@ -70,13 +70,7 @@ export const CategoryList: React.FC<CategoryListProps> = ({
                       {cat.name}
                     </span>
                   </div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-xs font-medium text-slate-500">
-                      {formatAmount(spent)} /{" "}
-                      <span className="text-slate-400">
-                        {formatAmount(cat.monthlyBudget)}
-                      </span>
-                    </span>
+                  <div>
                     <button
                       type="button"
                       onClick={() => onEditCategory(cat)}
@@ -86,6 +80,16 @@ export const CategoryList: React.FC<CategoryListProps> = ({
                     >
                       <Pencil className="w-3.5 h-3.5" />
                     </button>
+                  </div>
+                </div>
+                <div className="flex flex-col md:flex-row md:items-center justify-between mb-2">
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs font-medium text-slate-500">
+                      {formatAmount(spent)} /{" "}
+                      <span className="text-slate-400">
+                        {formatAmount(cat.monthlyBudget)}
+                      </span>
+                    </span>
                   </div>
                 </div>
 

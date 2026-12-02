@@ -1,6 +1,6 @@
 // src/components/AddCategoryModal.tsx
-import React, { useState } from "react";
-import { NewCategory } from "../../types";
+import React, { useEffect, useState } from "react";
+import { Category, NewCategory } from "../../types";
 import { X, Tag, Banknote, Palette } from "lucide-react";
 import { CATEGORY_ICONS } from "../category/categoryIcons";
 import { useCurrency } from "../../context/CurrencyContext";
@@ -9,6 +9,8 @@ interface AddCategoryModalProps {
   isOpen: boolean;
   onClose: () => void;
   onAddCategory: (category: NewCategory) => Promise<void>;
+  categoryToEdit?: Category | null;
+  onEditCategory?: (categoryId: string, category: NewCategory) => Promise<void>;
 }
 
 const PRESET_COLORS = [
@@ -30,6 +32,8 @@ export const AddCategoryModal: React.FC<AddCategoryModalProps> = ({
   isOpen,
   onClose,
   onAddCategory,
+  categoryToEdit,
+  onEditCategory,
 }) => {
   const { currency } = useCurrency();
   const [name, setName] = useState<string>("");
@@ -38,6 +42,20 @@ export const AddCategoryModal: React.FC<AddCategoryModalProps> = ({
   const [icon, setIcon] = useState<string>("House");
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const isEditMode = !!categoryToEdit;
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    setName(categoryToEdit?.name ?? "");
+    setMonthlyBudget(
+      categoryToEdit ? String(categoryToEdit.monthlyBudget) : "",
+    );
+    setColor(categoryToEdit?.color ?? PRESET_COLORS[0]);
+    setIcon(categoryToEdit?.icon ?? "House");
+    setSubmitError(null);
+    setIsSubmitting(false);
+  }, [isOpen, categoryToEdit]);
 
   if (!isOpen) return null;
 
@@ -56,7 +74,11 @@ export const AddCategoryModal: React.FC<AddCategoryModalProps> = ({
         icon,
       };
 
-      await onAddCategory(newCategory);
+      if (isEditMode && categoryToEdit?.id && onEditCategory) {
+        await onEditCategory(categoryToEdit.id, newCategory);
+      } else {
+        await onAddCategory(newCategory);
+      }
 
       // Reset form & close
       setName("");
@@ -77,7 +99,9 @@ export const AddCategoryModal: React.FC<AddCategoryModalProps> = ({
       <div className="bg-slate-800 w-full max-w-md rounded-2xl shadow-xl border border-slate-800 overflow-hidden">
         {/* Header */}
         <div className="flex justify-between items-center px-6 py-4 border-b border-slate-500 bg-slate-700/50">
-          <h3 className="font-bold text-white text-lg">Create Category</h3>
+          <h3 className="font-bold text-white text-lg">
+            {isEditMode ? "Edit Category" : "Create Category"}
+          </h3>
           <button
             onClick={onClose}
             className="p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition"
@@ -205,7 +229,11 @@ export const AddCategoryModal: React.FC<AddCategoryModalProps> = ({
               disabled={isSubmitting}
               className="px-5 py-2 text-sm font-semibold text-white bg-indigo-600 rounded-xl hover:bg-indigo-700 shadow-md transition disabled:opacity-50"
             >
-              {isSubmitting ? "Creating..." : "Save Category"}
+              {isSubmitting
+                ? isEditMode
+                  ? "Saving..."
+                  : "Creating..."
+                : "Save Category"}
             </button>
           </div>
           {submitError && (

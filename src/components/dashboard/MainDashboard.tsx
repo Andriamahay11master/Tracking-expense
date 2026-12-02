@@ -10,7 +10,11 @@ import { ExpensePieChart } from "../charts/ExpensePieChart";
 import { DailyBarChart } from "../charts/DailyBarChart";
 import { BudgetAlerts } from "../alert/BudgetAlerts";
 import { Category, Expense, NewCategory, NewExpense } from "../../types";
-import { addCategory, getCategories } from "../../services/categoryService";
+import {
+  addCategory,
+  getCategories,
+  updateCategory,
+} from "../../services/categoryService";
 import {
   addExpense,
   deleteExpense,
@@ -60,6 +64,8 @@ const MainDashboard: React.FC = () => {
   );
   const [isAddCategoryModalOpen, setIsAddCategoryModalOpen] =
     React.useState(false);
+  const [categoryToEdit, setCategoryToEdit] =
+    React.useState<Category | null>(null);
   const [isChangeBudgetModalOpen, setIsChangeBudgetModalOpen] =
     React.useState(false);
   const [isChangeCurrencyModalOpen, setIsChangeCurrencyModalOpen] =
@@ -137,6 +143,25 @@ const MainDashboard: React.FC = () => {
       ...currentCategories,
       { ...newCategory, id, userId },
     ]);
+  };
+
+  const handleEditCategory = (category: Category) => {
+    setCategoryToEdit(category);
+    setIsAddCategoryModalOpen(true);
+  };
+
+  const handleUpdateCategory = async (
+    categoryId: string,
+    updatedCategory: NewCategory,
+  ) => {
+    await updateCategory(categoryId, updatedCategory);
+    setCategories((currentCategories) =>
+      currentCategories.map((category) =>
+        category.id === categoryId
+          ? { ...category, ...updatedCategory }
+          : category,
+      ),
+    );
   };
 
   const handleAddExpense = async (newExpense: NewExpense) => {
@@ -291,7 +316,11 @@ const MainDashboard: React.FC = () => {
           <CategoryList
             expenses={monthlyExpenses}
             categories={categories}
-            onOpenAddCategoryModal={() => setIsAddCategoryModalOpen(true)}
+            onOpenAddCategoryModal={() => {
+              setCategoryToEdit(null);
+              setIsAddCategoryModalOpen(true);
+            }}
+            onEditCategory={handleEditCategory}
           />
         </div>
       </div>
@@ -312,8 +341,13 @@ const MainDashboard: React.FC = () => {
 
       <AddCategoryModal
         isOpen={isAddCategoryModalOpen}
-        onClose={() => setIsAddCategoryModalOpen(false)}
+        onClose={() => {
+          setIsAddCategoryModalOpen(false);
+          setCategoryToEdit(null);
+        }}
         onAddCategory={handleAddCategory}
+        categoryToEdit={categoryToEdit}
+        onEditCategory={handleUpdateCategory}
       />
 
       <AddBudgetModal

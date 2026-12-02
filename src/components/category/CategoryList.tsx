@@ -1,6 +1,6 @@
 import React from "react";
 import { Category, Expense } from "../../types";
-import { Plus, Tag } from "lucide-react";
+import { Pencil, Plus, Tag } from "lucide-react";
 import { CATEGORY_ICONS } from "./categoryIcons";
 import { useCurrency } from "../../context/CurrencyContext";
 
@@ -8,12 +8,14 @@ interface CategoryListProps {
   categories: Category[];
   expenses: Expense[];
   onOpenAddCategoryModal: () => void;
+  onEditCategory: (category: Category) => void;
 }
 
 export const CategoryList: React.FC<CategoryListProps> = ({
   categories,
   expenses,
   onOpenAddCategoryModal,
+  onEditCategory,
 }) => {
   const { formatAmount } = useCurrency();
   // Helper to calculate total spending per category
@@ -60,7 +62,7 @@ export const CategoryList: React.FC<CategoryListProps> = ({
                 className="p-3 bg-slate-950/60 border border-slate-800/80 rounded-xl"
               >
                 <div className="flex flex-col md:flex-row md:items-center justify-between mb-2">
-                  <div className="flex items-center gap-1.5md:gap-2.5 mb-1">
+                  <div className="flex items-center gap-1.5 md:gap-2.5 mb-1">
                     <div className="flex flex-row">
                       <Icon className="w-5 h-5 text-white mr-2" />
                     </div>
@@ -68,12 +70,23 @@ export const CategoryList: React.FC<CategoryListProps> = ({
                       {cat.name}
                     </span>
                   </div>
-                  <span className="text-xs font-medium text-slate-500">
-                    {formatAmount(spent)} /{" "}
-                    <span className="text-slate-400">
-                      {formatAmount(cat.monthlyBudget)}
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs font-medium text-slate-500">
+                      {formatAmount(spent)} /{" "}
+                      <span className="text-slate-400">
+                        {formatAmount(cat.monthlyBudget)}
+                      </span>
                     </span>
-                  </span>
+                    <button
+                      type="button"
+                      onClick={() => onEditCategory(cat)}
+                      className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition"
+                      aria-label={`Edit ${cat.name}`}
+                      title={`Edit ${cat.name}`}
+                    >
+                      <Pencil className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
                 </div>
 
                 {/* Progress bar */}

@@ -8,6 +8,7 @@ import {
   deleteDoc,
   doc,
   serverTimestamp,
+  setDoc,
   DocumentData,
   QueryDocumentSnapshot,
 } from "firebase/firestore";
@@ -49,4 +50,13 @@ export const getCategories = async (userId: string): Promise<Category[]> => {
 export const deleteCategory = async (categoryId: string): Promise<void> => {
   const categoryDocRef = doc(db, "categories", categoryId);
   await deleteDoc(categoryDocRef);
+};
+
+// 4. Update Category
+export const updateCategory = async (
+  categoryId: string,
+  category: NewCategory,
+): Promise<void> => {
+  const categoryDocRef = doc(db, "categories", categoryId);
+  await setDoc(categoryDocRef, category, { merge: true });
 };

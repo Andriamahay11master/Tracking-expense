@@ -64,8 +64,9 @@ const MainDashboard: React.FC = () => {
   );
   const [isAddCategoryModalOpen, setIsAddCategoryModalOpen] =
     React.useState(false);
-  const [categoryToEdit, setCategoryToEdit] =
-    React.useState<Category | null>(null);
+  const [categoryToEdit, setCategoryToEdit] = React.useState<Category | null>(
+    null,
+  );
   const [isChangeBudgetModalOpen, setIsChangeBudgetModalOpen] =
     React.useState(false);
   const [isChangeCurrencyModalOpen, setIsChangeCurrencyModalOpen] =
@@ -311,7 +312,7 @@ const MainDashboard: React.FC = () => {
             onDeleteExpense={handleDeleteExpense}
           />
         </div>
-        <div className="md:basis-1/3">
+        <div className="max-h-96 overflow-y-auto md:basis-1/3 ">
           {/* Category list or chart can go here */}
           <CategoryList
             expenses={monthlyExpenses}
